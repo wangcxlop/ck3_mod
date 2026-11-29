@@ -1,0 +1,17 @@
+window = {
+	name = "quick_levies_widget"
+	parentanchor = left|vcenter
+	position = { 16 -18 }
+	size = { 184 36 }
+	visible = "[And(And(IsInGame, GetPlayer.IsValid), And(Not(GameIsMultiplayer), And(IsDefaultGUIMode, Not(IsPauseMenuShown))))]"
+
+	button_standard = {
+		name = "quick_levies_button"
+		size = { 184 36 }
+		text = "quick_levies_button"
+		tooltip = "quick_levies_tooltip"
+		shortcut = "_ctrl_shift_k"
+		enabled = "[GetScriptedGui('quick_levies_recruit').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		onclick = "[GetScriptedGui('quick_levies_recruit').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+	}
+}

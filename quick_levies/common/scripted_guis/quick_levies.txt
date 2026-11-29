@@ -1,0 +1,22 @@
+quick_levies_recruit = {
+	scope = character
+
+	is_valid = {
+		is_ai = no
+		is_landed = yes
+		exists = capital_province
+	}
+
+	effect = {
+		spawn_army = {
+			name = quick_levies_army
+			men_at_arms = {
+				type = armored_footmen
+				men = 5000
+			}
+			location = capital_province
+			uses_supply = yes
+			inheritable = no
+		}
+	}
+}
