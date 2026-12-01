@@ -1,0 +1,3 @@
+﻿NChildbirth = {
+	EXTRA_CHILDREN_FOR_PLAYERS = 1000
+}

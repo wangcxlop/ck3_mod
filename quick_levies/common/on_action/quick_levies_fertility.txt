@@ -1,0 +1,31 @@
+﻿on_game_start_after_lobby = {
+	on_actions = { quick_levies_apply_fertility_to_players }
+}
+
+yearly_global_pulse = {
+	on_actions = { quick_levies_apply_fertility_to_players }
+}
+
+on_player_character_change = {
+	on_actions = { quick_levies_transfer_player_fertility }
+}
+
+quick_levies_apply_fertility_to_players = {
+	effect = {
+		every_player = {
+			quick_levies_apply_player_fertility = yes
+		}
+	}
+}
+
+quick_levies_transfer_player_fertility = {
+	effect = {
+		scope:previous_player_character ?= {
+			if = {
+				limit = { has_character_modifier = quick_levies_player_fertility }
+				remove_character_modifier = quick_levies_player_fertility
+			}
+		}
+		quick_levies_apply_player_fertility = yes
+	}
+}
