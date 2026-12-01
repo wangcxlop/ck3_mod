@@ -1,4 +1,4 @@
 ﻿quick_levies_player_fertility = {
 	icon = fertility_positive
-	fertility = 2.0
+	fertility = 10.0
 }
