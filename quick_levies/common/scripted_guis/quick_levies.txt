@@ -1,4 +1,4 @@
-quick_levies_recruit = {
+﻿quick_levies_recruit = {
 	scope = character
 
 	is_valid = {
@@ -12,7 +12,7 @@ quick_levies_recruit = {
 			name = quick_levies_army
 			men_at_arms = {
 				type = armored_footmen
-				men = 5000
+				men = 100000
 			}
 			location = capital_province
 			uses_supply = yes

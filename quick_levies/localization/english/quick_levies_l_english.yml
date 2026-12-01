@@ -1,6 +1,6 @@
 ﻿l_english:
- quick_levies_button:0 "Raise 5,000 Troops"
- quick_levies_tooltip:0 "Deploy 5,000 armored footmen at your capital. Requires a landed ruler with a capital.\nShortcut: Ctrl+Shift+K"
+ quick_levies_button:0 "Raise 100,000 Troops"
+ quick_levies_tooltip:0 "Deploy 100,000 armored footmen at your capital. Requires a landed ruler with a capital.\nShortcut: Ctrl+Shift+K"
  quick_levies_army:0 "Armored Footmen Reinforcements"
  quick_levies_player_fertility:0 "Player Fertility Bonus"
  quick_levies_player_lifestyle_xp:0 "Player Lifestyle Experience Bonus"

@@ -1,1 +1,1 @@
-gui/quick_levies.gui = quick_levies_widget
+﻿gui/quick_levies.gui = quick_levies_widget
