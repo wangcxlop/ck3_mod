@@ -1,0 +1,9 @@
+﻿quick_levies_apply_player_lifestyle_xp = {
+	if = {
+		limit = {
+			is_ai = no
+			NOT = { has_character_modifier = quick_levies_player_lifestyle_xp }
+		}
+		add_character_modifier = { modifier = quick_levies_player_lifestyle_xp }
+	}
+}
