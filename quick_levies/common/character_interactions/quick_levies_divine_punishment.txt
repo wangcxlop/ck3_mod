@@ -1,0 +1,28 @@
+quick_levies_divine_punishment_interaction = {
+	category = interaction_category_hostile
+	common_interaction = yes
+	interface_priority = 100
+	icon = icon_scheme_murder
+	desc = quick_levies_divine_punishment_interaction_desc
+	send_name = quick_levies_divine_punishment_interaction_send
+
+	is_available = {
+		is_ai = no
+	}
+
+	is_shown = {
+		scope:recipient != scope:actor
+		scope:recipient = { is_alive = yes }
+	}
+
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	can_be_blocked = { always = no }
+	auto_accept = yes
+
+	on_accept = {
+		scope:recipient = {
+			death = { death_reason = death_mysterious }
+		}
+	}
+}

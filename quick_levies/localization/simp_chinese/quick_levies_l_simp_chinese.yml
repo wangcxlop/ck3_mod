@@ -4,3 +4,6 @@
  quick_levies_army:0 "披甲步兵援军"
  quick_levies_player_fertility:0 "玩家生育力加成"
  quick_levies_player_lifestyle_xp:0 "玩家生活方式经验加成"
+ quick_levies_divine_punishment_interaction:0 "神罚"
+ quick_levies_divine_punishment_interaction_desc:0 "确认后，目标角色立即死亡。"
+ quick_levies_divine_punishment_interaction_send:0 "降下神罚"
