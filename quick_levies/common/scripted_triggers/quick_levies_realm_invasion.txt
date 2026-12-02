@@ -1,0 +1,28 @@
+﻿quick_levies_realm_invasion_has_defending_realm = {
+	is_independent_ruler = yes
+	is_landed = yes
+	exists = capital_barony
+}
+
+quick_levies_realm_invasion_barony_held = {
+	var:quick_levies_realm_invasion_occupation_war ?= $WAR$
+	title_province = { is_occupied = yes }
+	barony_controller ?= { is_attacker_in_war = $WAR$ }
+}
+
+quick_levies_realm_invasion_capital_held = {
+	save_temporary_scope_as = quick_levies_realm_invasion_checked_war
+	primary_defender.capital_barony ?= {
+		quick_levies_realm_invasion_barony_held = { WAR = scope:quick_levies_realm_invasion_checked_war }
+	}
+}
+
+quick_levies_realm_invasion_allows_attacker_victory = {
+	trigger_if = {
+		limit = { using_cb = quick_levies_realm_invasion_war }
+		custom_tooltip = {
+			text = quick_levies_realm_invasion_capital_required
+			quick_levies_realm_invasion_capital_held = yes
+		}
+	}
+}

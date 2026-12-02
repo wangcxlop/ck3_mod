@@ -1,0 +1,50 @@
+﻿quick_levies_realm_invasion_cede_counties = {
+	if = {
+		limit = { exists = scope:war }
+		scope:defender = {
+			every_sub_realm_county = {
+				limit = {
+					capital_barony ?= {
+						quick_levies_realm_invasion_barony_held = { WAR = scope:war }
+					}
+				}
+				add_to_list = quick_levies_realm_invasion_ceded_counties
+			}
+		}
+		if = {
+			limit = {
+				any_in_list = { list = quick_levies_realm_invasion_ceded_counties }
+			}
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = quick_levies_realm_invasion_title_change
+				add_claim_on_loss = yes
+			}
+			every_in_list = {
+				list = quick_levies_realm_invasion_ceded_counties
+				change_title_holder = {
+					holder = scope:attacker
+					change = scope:quick_levies_realm_invasion_title_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:quick_levies_realm_invasion_title_change
+		}
+	}
+}
+
+quick_levies_realm_invasion_white_peace = {
+	on_white_peace_effect = yes
+	scope:attacker = { accolade_attacker_war_end_glory_gain_low_effect = yes }
+	scope:defender = { accolade_defender_war_end_glory_gain_med_effect = yes }
+
+	quick_levies_realm_invasion_cede_counties = yes
+
+	modify_allies_of_participants_fame_values = {
+		WINNER = scope:attacker
+		FAME_BASE = major_prestige_value
+		IS_RELIGIOUS_WAR = no
+		WINNER_ALLY_FAME_SCALE = 1
+		LOSER_ALLY_FAME_SCALE = 1
+	}
+	scope:attacker = { add_prestige = mongol_invasion_cb_prestige_white_peace }
+}

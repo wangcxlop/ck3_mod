@@ -1,0 +1,113 @@
+﻿quick_levies_realm_invasion_war = {
+	icon = invasion
+	group = invasion
+	ai = no
+	allow_hostages = no
+	white_peace_possible = yes
+	target_titles = none
+	ticking_war_score_targets_entire_realm = yes
+
+	allowed_for_character = {
+		is_ai = no
+		is_landed = yes
+	}
+
+	allowed_for_character_display_regardless = {
+		custom_tooltip = {
+			text = struggle_involvement_cb_check_failure
+			struggle_blocks_invasion_conquest_cb_trigger = yes
+		}
+		tgp_japan_offensive_wars_ban_trigger = yes
+	}
+
+	allowed_against_character = {
+		scope:attacker.top_liege != scope:defender.top_liege
+		scope:defender = { quick_levies_realm_invasion_has_defending_realm = yes }
+	}
+
+	should_invalidate = {
+		OR = {
+			NOT = {
+				scope:defender ?= { quick_levies_realm_invasion_has_defending_realm = yes }
+			}
+			scope:attacker.top_liege = scope:defender.top_liege
+		}
+	}
+
+	cost = {}
+	on_declaration = { on_declared_war = yes }
+	on_invalidated_desc = msg_invalidate_war_title
+	on_victory_desc = { desc = quick_levies_realm_invasion_victory_desc }
+	on_white_peace_desc = { desc = quick_levies_realm_invasion_cession_desc }
+	on_defeat_desc = { desc = quick_levies_realm_invasion_defeat_desc }
+
+	on_victory = {
+		if = {
+			limit = {
+				scope:war ?= { quick_levies_realm_invasion_capital_held = yes }
+			}
+			on_victory_aggressive_war_effect = yes
+			scope:attacker = { accolade_attacker_war_end_glory_gain_high_effect = yes }
+
+			quick_levies_realm_invasion_cede_counties = yes
+
+			modify_all_participants_fame_values = {
+				WINNER = scope:attacker
+				LOSER = scope:defender
+				FAME_BASE = major_prestige_value
+				IS_RELIGIOUS_WAR = no
+				WINNER_FAME_SCALE = 10
+				LOSER_FAME_SCALE = -10
+				WINNER_ALLY_FAME_SCALE = 10
+				LOSER_ALLY_FAME_SCALE = 10
+			}
+		}
+		else = {
+			quick_levies_realm_invasion_white_peace = yes
+		}
+	}
+
+	on_white_peace = {
+		quick_levies_realm_invasion_white_peace = yes
+	}
+
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+		scope:defender = { accolade_defender_war_end_glory_gain_high_effect = yes }
+
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = { GOLD_VALUE = 5 }
+			add_prestige = {
+				value = massive_prestige_value
+				multiply = -1
+			}
+		}
+
+		modify_all_participants_fame_values = {
+			WINNER = scope:defender
+			LOSER = scope:attacker
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_FAME_SCALE = scale_10_war_defender_win
+			LOSER_FAME_SCALE = -10
+			WINNER_ALLY_FAME_SCALE = 10
+			LOSER_ALLY_FAME_SCALE = 10
+		}
+	}
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "quick_levies_realm_invasion_war_name"
+	war_name_base = "quick_levies_realm_invasion_war_name_base"
+	cb_name = "quick_levies_invasion_war"
+	cb_name_no_target = "quick_levies_invasion_war"
+	interface_priority = 100
+
+	attacker_wargoal_percentage = 0.8
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+}

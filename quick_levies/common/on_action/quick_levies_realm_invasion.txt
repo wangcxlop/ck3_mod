@@ -1,0 +1,44 @@
+﻿on_siege_completion = {
+	on_actions = { quick_levies_realm_invasion_record_occupation }
+}
+
+on_liberation_siege_completion = {
+	on_actions = { quick_levies_realm_invasion_clear_liberated_occupation }
+}
+
+quick_levies_realm_invasion_record_occupation = {
+	effect = {
+		if = {
+			limit = {
+				scope:war ?= {
+					using_cb = quick_levies_realm_invasion_war
+					is_attacker = root
+				}
+			}
+			every_in_list = {
+				list = occupied_baronies
+				set_variable = {
+					name = quick_levies_realm_invasion_occupation_war
+					value = scope:war
+				}
+			}
+		}
+		else = {
+			every_in_list = {
+				list = occupied_baronies
+				limit = { has_variable = quick_levies_realm_invasion_occupation_war }
+				remove_variable = quick_levies_realm_invasion_occupation_war
+			}
+		}
+	}
+}
+
+quick_levies_realm_invasion_clear_liberated_occupation = {
+	effect = {
+		every_in_list = {
+			list = liberated_baronies
+			limit = { has_variable = quick_levies_realm_invasion_occupation_war }
+			remove_variable = quick_levies_realm_invasion_occupation_war
+		}
+	}
+}
