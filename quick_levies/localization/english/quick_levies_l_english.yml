@@ -4,6 +4,8 @@
  quick_levies_army:0 "Armored Footmen Reinforcements"
  quick_levies_player_fertility:0 "Player Fertility Bonus"
  quick_levies_player_lifestyle_xp:0 "Player Lifestyle Experience Bonus"
+ quick_levies_player_domain_limit:0 "Player Domain Limit Bonus"
+ quick_levies_player_duchy_opinion:0 "Player Duchy Opinion Offset"
  quick_levies_divine_punishment_interaction:0 "Divine Punishment"
  quick_levies_divine_punishment_interaction_desc:0 "The target character dies immediately upon confirmation."
  quick_levies_divine_punishment_interaction_send:0 "Deliver Divine Punishment"

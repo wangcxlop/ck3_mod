@@ -1,0 +1,53 @@
+quick_levies_clear_player_limits = {
+	if = {
+		limit = { has_character_modifier = quick_levies_player_domain_limit }
+		remove_character_modifier = quick_levies_player_domain_limit
+	}
+	if = {
+		limit = { has_character_modifier = quick_levies_player_duchy_opinion }
+		remove_character_modifier = quick_levies_player_duchy_opinion
+	}
+}
+
+quick_levies_refresh_player_limits = {
+	if = {
+		limit = {
+			is_ai = no
+			is_landed = yes
+		}
+		if = {
+			limit = { NOT = { has_character_modifier = quick_levies_player_domain_limit } }
+			add_character_modifier = { modifier = quick_levies_player_domain_limit }
+		}
+
+		# A modifier's scale is fixed when it is added.
+		if = {
+			limit = { has_character_modifier = quick_levies_player_duchy_opinion }
+			remove_character_modifier = quick_levies_player_duchy_opinion
+		}
+		if = {
+			limit = { highest_held_title_tier >= tier_kingdom }
+			save_scope_value_as = {
+				name = quick_levies_duchy_opinion_offset
+				value = {
+					value = 0
+					every_held_title = {
+						limit = { title_counts_towards_too_many_duchies_trigger = yes }
+						add = 1
+					}
+					subtract = define:NCharacterOpinion|MAX_DUCHIES_BEFORE_PENALTY
+					min = 0
+					multiply = define:NCharacterOpinion|TOO_MANY_DUCHIES_OPINION
+					multiply = -1
+				}
+			}
+			if = {
+				limit = { scope:quick_levies_duchy_opinion_offset > 0 }
+				add_character_modifier = { modifier = quick_levies_player_duchy_opinion }
+			}
+		}
+	}
+	else = {
+		quick_levies_clear_player_limits = yes
+	}
+}

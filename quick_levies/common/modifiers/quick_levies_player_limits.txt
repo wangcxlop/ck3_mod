@@ -1,0 +1,16 @@
+quick_levies_player_domain_limit = {
+	icon = stewardship_positive
+	domain_limit = 20000
+	domain_limit_min = 20000
+	domain_limit_max = 20000
+}
+
+quick_levies_player_duchy_opinion = {
+	icon = diplomacy_positive
+	direct_vassal_opinion = 1
+	scale = {
+		value = scope:quick_levies_duchy_opinion_offset
+		display_mode = scaled
+		show_base_value = no
+	}
+}

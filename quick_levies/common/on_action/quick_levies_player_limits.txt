@@ -1,0 +1,59 @@
+on_game_start_after_lobby = {
+	on_actions = { quick_levies_apply_limits_to_players }
+}
+
+on_player_character_change = {
+	on_actions = { quick_levies_transfer_player_limits }
+}
+
+on_title_gain = {
+	on_actions = { quick_levies_schedule_player_limit_refresh }
+}
+
+on_title_lost = {
+	on_actions = { quick_levies_schedule_player_limit_refresh }
+}
+
+on_title_destroyed = {
+	on_actions = { quick_levies_schedule_player_limit_refresh }
+}
+
+quarterly_playable_pulse = {
+	on_actions = { quick_levies_refresh_player_limits_on_action }
+}
+
+quick_levies_apply_limits_to_players = {
+	effect = {
+		every_player = {
+			quick_levies_refresh_player_limits = yes
+		}
+	}
+}
+
+quick_levies_transfer_player_limits = {
+	effect = {
+		scope:previous_player_character ?= {
+			quick_levies_clear_player_limits = yes
+		}
+		quick_levies_refresh_player_limits = yes
+	}
+}
+
+quick_levies_schedule_player_limit_refresh = {
+	trigger = { is_ai = no }
+	on_actions = {
+		# Wait for the title transfer and rank recalculation to finish.
+		delay = { days = 1 }
+		quick_levies_refresh_player_limits_on_action
+	}
+}
+
+quick_levies_refresh_player_limits_on_action = {
+	trigger = {
+		is_ai = no
+		is_alive = yes
+	}
+	effect = {
+		quick_levies_refresh_player_limits = yes
+	}
+}
