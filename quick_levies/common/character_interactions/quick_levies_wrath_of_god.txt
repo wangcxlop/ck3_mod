@@ -1,0 +1,80 @@
+quick_levies_wrath_of_god_interaction = {
+	category = interaction_category_hostile
+	common_interaction = yes
+	interface_priority = 99
+	icon = icon_dead
+	desc = quick_levies_wrath_of_god_interaction_desc
+	send_name = quick_levies_wrath_of_god_interaction_send
+
+	is_available = {
+		is_ai = no
+	}
+
+	is_shown = {
+		scope:recipient != scope:actor
+		scope:recipient = {
+			is_alive = yes
+			exists = house
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = quick_levies_wrath_of_god_interaction_not_enough_members
+			scope:recipient.house ?= {
+				any_house_member = {
+					count >= 2
+					is_alive = yes
+					this != scope:actor
+				}
+			}
+		}
+	}
+
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	can_be_blocked = { always = no }
+	auto_accept = yes
+
+	on_accept = {
+		hidden_effect = {
+			scope:recipient.house ?= {
+				every_house_member = {
+					limit = {
+						is_alive = yes
+						this != scope:actor
+					}
+					add_to_list = quick_levies_wrath_of_god_candidates
+				}
+			}
+
+			save_temporary_scope_value_as = {
+				name = quick_levies_wrath_of_god_victim_count
+				value = {
+					every_in_list = {
+						list = quick_levies_wrath_of_god_candidates
+						add = 1
+					}
+					divide = 2
+					floor = yes
+				}
+			}
+
+			# Finish the draw before any death or succession changes character state.
+			while = {
+				count = scope:quick_levies_wrath_of_god_victim_count
+				random_in_list = {
+					list = quick_levies_wrath_of_god_candidates
+					add_to_list = quick_levies_wrath_of_god_victims
+					remove_from_list = quick_levies_wrath_of_god_candidates
+				}
+			}
+
+			every_in_list = {
+				list = quick_levies_wrath_of_god_victims
+				limit = { is_alive = yes }
+				death = { death_reason = death_mysterious }
+			}
+		}
+	}
+}

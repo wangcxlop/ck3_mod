@@ -7,3 +7,7 @@
  quick_levies_divine_punishment_interaction:0 "神罚"
  quick_levies_divine_punishment_interaction_desc:0 "确认后，目标角色立即死亡。"
  quick_levies_divine_punishment_interaction_send:0 "降下神罚"
+ quick_levies_wrath_of_god_interaction:0 "上帝之怒"
+ quick_levies_wrath_of_god_interaction_desc:0 "确认后，目标家族的存活成员中，随机一半立即死亡，奇数向下取整。发动者免疫，且不计入人数。"
+ quick_levies_wrath_of_god_interaction_send:0 "降下上帝之怒"
+ quick_levies_wrath_of_god_interaction_not_enough_members:0 "目标家族除你之外，至少需要两名存活成员。"

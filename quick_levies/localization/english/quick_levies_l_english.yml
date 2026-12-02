@@ -7,3 +7,7 @@
  quick_levies_divine_punishment_interaction:0 "Divine Punishment"
  quick_levies_divine_punishment_interaction_desc:0 "The target character dies immediately upon confirmation."
  quick_levies_divine_punishment_interaction_send:0 "Deliver Divine Punishment"
+ quick_levies_wrath_of_god_interaction:0 "Wrath of God"
+ quick_levies_wrath_of_god_interaction_desc:0 "On confirmation, half of the living members of the target's house die immediately. Victims are chosen at random and the count is rounded down. You are exempt and do not count toward the total."
+ quick_levies_wrath_of_god_interaction_send:0 "Unleash the Wrath of God"
+ quick_levies_wrath_of_god_interaction_not_enough_members:0 "The target's house must have at least two living members besides you."
